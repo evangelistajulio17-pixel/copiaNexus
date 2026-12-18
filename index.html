@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Nexus Feiras | Feiras de Negócios & Congressos</title>
+<meta name="description" content="A Nexus Feiras desenvolve feiras de negócios e congressos que conectam empresas, compradores e especialistas em Minas Gerais." />
+<link rel="icon" type="image/png" href="assets/logo-nexus.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,700;1,800&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+<style>
+  :root{
+    --navy:#25215e; --navy-dark:#1a1840; --navy-card:#36316f; --navy-form:#38346f;
+    --gold:#c8891a; --gold-strip:#ca871c; --cream:#f6efe5; --footer:#16192c;
+    --text-soft:rgba(255,255,255,.72); --line:rgba(255,255,255,.12);
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{font-family:'Poppins',sans-serif;background:var(--navy);color:#fff;overflow-x:hidden;font-weight:300}
+  img{max-width:100%;display:block}
+  a{color:inherit;text-decoration:none}
+  em{font-style:italic;color:var(--gold);font-weight:800}
+  .container{width:min(1000px,90%);margin:0 auto}
+  .dots{background-image:radial-gradient(rgba(255,255,255,.035) 1.2px,transparent 1.2px);background-size:22px 22px}
+
+  /* reveal */
+  .reveal{opacity:0;transform:translateY(30px);transition:opacity .8s ease,transform .8s ease}
+  .reveal.on{opacity:1;transform:none}
+
+  /* barra de progresso de rolagem */
+  #progress{position:fixed;right:0;top:0;width:4px;height:0;background:var(--gold);z-index:200}
+
+  /* NAV */
+  nav{position:fixed;inset:0 0 auto 0;z-index:100;transition:background .3s,box-shadow .3s}
+  nav.scrolled{background:rgba(26,24,64,.96);box-shadow:0 2px 18px rgba(0,0,0,.25)}
+  nav .container{display:flex;align-items:center;justify-content:space-between;height:82px}
+  nav .logo img{height:46px;width:auto}
+  nav ul{display:flex;gap:40px;list-style:none;align-items:center}
+  nav ul a{font-size:14px;font-weight:400;letter-spacing:.5px;color:rgba(255,255,255,.82);transition:color .2s}
+  nav ul a:hover{color:var(--gold)}
+  nav ul a.btn-nav{border:1.5px solid var(--gold);color:var(--gold);padding:9px 20px;border-radius:2px}
+  nav ul a.btn-nav:hover{background:var(--gold);color:var(--navy)}
+  .burger{display:none;background:none;border:0;color:#fff;font-size:24px;cursor:pointer}
+
+  /* comuns */
+  .eyebrow{display:flex;align-items:center;gap:12px;font-size:11px;font-weight:600;letter-spacing:2.2px;text-transform:uppercase;color:var(--gold)}
+  .eyebrow::after{content:"";width:36px;height:1px;background:var(--gold)}
+  .eyebrow.pre::after{display:none}
+  .eyebrow.pre::before{content:"";width:28px;height:1px;background:var(--gold)}
+  h1,h2{font-weight:700;line-height:1.08;letter-spacing:-1px}
+  h2{font-size:42px;margin:14px 0 22px}
+  p.just{text-align:justify;font-size:16px;line-height:1.8}
+
+  /* HERO */
+  .hero{min-height:100vh;padding:150px 0 110px;position:relative}
+  .hero::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:1px;background:rgba(255,255,255,.04)}
+  .hero .container{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center;position:relative}
+  .hero h1{font-size:50px;margin:24px 0 28px}
+  .hero p{color:var(--text-soft);margin-bottom:28px}
+  .btn-gold{display:inline-block;background:var(--gold);color:var(--navy);font-weight:600;font-size:15px;padding:15px 35px;border-radius:2px;transition:transform .2s,filter .2s}
+  .btn-gold:hover{transform:translateY(-2px);filter:brightness(1.08)}
+  .hero-cards{display:flex;flex-direction:column;gap:20px}
+  .hcard{display:flex;gap:28px;align-items:center;background:var(--navy-card);border:1px solid rgba(255,255,255,.08);border-left:3px solid var(--gold);border-radius:6px;padding:30px 32px;transition:transform .25s}
+  .hcard:hover{transform:translateX(6px)}
+  .hcard img{width:56px;flex-shrink:0}
+  .hcard strong{display:block;font-weight:500;font-size:15px;margin-bottom:6px;line-height:1.45}
+  .hcard span{font-size:14px;color:rgba(255,255,255,.62);line-height:1.5}
+
+  /* COMPROMISSO */
+  .compromisso{background:var(--cream);color:var(--navy);padding:100px 0;position:relative;overflow:hidden}
+  .compromisso::after{content:"";position:absolute;right:-60px;top:20px;width:300px;height:300px;border-radius:50%;background:radial-gradient(circle,rgba(200,137,26,.14),transparent 70%)}
+  .compromisso .container{display:grid;grid-template-columns:1fr 1fr;gap:88px;align-items:center;position:relative;z-index:1}
+  .compromisso p{color:var(--navy);margin-bottom:24px}
+  .stat-card{background:var(--navy);color:#fff;border-radius:12px;padding:44px 40px}
+  .stat-card .big{font-size:46px;font-weight:700;color:var(--gold);line-height:1}
+  .stat-card .big-sub{font-size:17px;color:rgba(255,255,255,.7);margin:8px 0 28px;padding-bottom:28px;border-bottom:1px solid var(--line)}
+  .stat-row{display:flex;justify-content:space-between;font-size:14px;color:rgba(255,255,255,.6);padding:8px 0}
+  .stat-row b{color:#fff;font-weight:700;font-size:16px}
+
+  /* FAIXA DE FOTOS */
+  .fotos{background:var(--gold-strip);padding:10px 0;overflow:hidden}
+  .fotos .track{display:flex;gap:30px;width:max-content;animation:marquee 45s linear infinite}
+  .fotos .track:hover{animation-play-state:paused}
+  .fotos a{display:block;flex-shrink:0;border-radius:6px;transition:transform .25s}
+  .fotos a:hover{transform:scale(1.06)}
+  .fotos img{width:150px;height:100px;object-fit:cover;border-radius:6px;box-shadow:0 4px 12px rgba(0,0,0,.25)}
+  @keyframes marquee{to{transform:translateX(-50%)}}
+
+  /* ESSENCIA */
+  .essencia{background:var(--navy-dark);padding:120px 0}
+  .essencia .container{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
+  .essencia h2{color:#fff}
+  .essencia p{color:rgba(255,255,255,.7);margin-bottom:24px}
+  .gcards{display:flex;flex-direction:column;gap:20px}
+  .gcard{display:flex;gap:26px;align-items:center;background:var(--gold);color:var(--navy-dark);border-radius:6px;padding:28px 34px;transition:transform .25s}
+  .gcard:hover{transform:translateX(-6px)}
+  .gcard img{width:54px;flex-shrink:0}
+  .gcard strong{display:block;font-weight:700;font-size:15px;margin-bottom:4px}
+  .gcard p{color:rgba(26,24,64,.75);font-size:14px;margin:0;line-height:1.5}
+
+  /* MARQUEE PALAVRAS */
+  .palavras{background:var(--gold-strip);overflow:hidden;padding:19px 0}
+  .palavras .track{display:flex;width:max-content;animation:marquee 30s linear infinite}
+  .palavras span{font-weight:700;color:var(--navy);font-size:15px;padding:0 48px;white-space:nowrap}
+  .palavras span i{font-style:normal;color:#7d5a17;margin-left:6px}
+
+  /* EVENTOS */
+  .eventos{padding:130px 0 110px}
+  .eventos .head{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;margin-bottom:56px}
+  .eventos .head p{max-width:380px;color:rgba(255,255,255,.65);font-size:15px;line-height:1.7}
+  .ev-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+  .ev{border-radius:10px;overflow:hidden;border:1px solid rgba(255,255,255,.1);background:#3a3577;transition:transform .3s,box-shadow .3s}
+  .ev:hover{transform:translateY(-6px);box-shadow:0 18px 40px rgba(0,0,0,.3)}
+  .ev-top{padding:40px 32px 32px}
+  .ev.hosp .ev-top{background:linear-gradient(135deg,#0c2b3e 0%,#0f3f4a 55%,#0d5a3f 100%)}
+  .ev.dent .ev-top{background:linear-gradient(135deg,#2a1260 0%,#3b1a78 55%,#26357f 100%)}
+  .pill{display:inline-block;font-size:11px;font-weight:600;letter-spacing:1px;text-transform:uppercase;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);padding:6px 15px;border-radius:30px}
+  .ev-logo{width:150px;margin:24px 0 18px}
+  .ev-tag{font-size:12px;letter-spacing:1.4px;text-transform:uppercase;color:rgba(255,255,255,.6)}
+  .ev-body{padding:30px 32px 34px}
+  .ev-body p{font-size:15px;line-height:1.7;color:rgba(255,255,255,.78);padding-bottom:24px;border-bottom:1px solid var(--line);margin-bottom:20px}
+  .ev-foot{display:flex;justify-content:space-between;align-items:center;gap:20px}
+  .ev-foot strong{display:block;font-weight:600;font-size:13px}
+  .ev-foot span{font-size:13px;color:rgba(255,255,255,.55);line-height:1.45}
+  .btn-out{border:1.5px solid var(--gold);color:var(--gold);font-weight:600;font-size:13px;padding:10px 18px;border-radius:3px;white-space:nowrap;transition:.2s}
+  .btn-out:hover{background:var(--gold);color:var(--navy)}
+  .breve{margin-top:42px;border:1px dashed rgba(255,255,255,.18);background:rgba(255,255,255,.04);border-radius:8px;padding:44px 48px}
+  .breve small{font-size:11px;font-weight:600;letter-spacing:2px;color:var(--gold);text-transform:uppercase}
+  .breve h3{font-size:22px;font-weight:700;margin:8px 0 8px}
+  .breve p{font-size:14px;color:rgba(255,255,255,.62);margin-bottom:28px}
+
+  /* NUMEROS */
+  .numeros{position:relative;padding:90px 0 90px;text-align:center;background:url('https://i.postimg.cc/1gv0QVZR/LEO7961.jpg') center/cover no-repeat}
+  .numeros::before{content:"";position:absolute;inset:0;background:rgba(246,243,240,.86)}
+  .numeros .container{position:relative}
+  .numeros .eyebrow{justify-content:center}
+  .numeros .eyebrow::after{display:none}
+  .numeros h2{color:var(--navy);margin:12px 0 14px}
+  .numeros .sub{color:var(--navy);font-size:16px;margin-bottom:56px}
+  .n-grid{display:grid;grid-template-columns:repeat(3,1fr);background:rgba(255,255,255,.35);border-radius:8px;overflow:hidden}
+  .n-item{padding:46px 20px;border-right:1px solid rgba(37,33,94,.15)}
+  .n-item:last-child{border-right:0}
+  .n-num{font-size:56px;font-weight:700;color:#8c87a8;line-height:1}
+  .n-num em{font-style:normal;color:var(--gold);font-weight:700}
+  .n-item p{font-size:14px;color:#7a7696;max-width:150px;margin:14px auto 0;line-height:1.45}
+
+  /* CONTATO */
+  .contato{padding:120px 0 110px}
+  .contato .container{display:grid;grid-template-columns:.85fr 1fr;gap:96px;align-items:start}
+  .contato p.just{color:rgba(255,255,255,.65);margin-bottom:44px}
+  .info{display:flex;gap:22px;align-items:center;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);border-radius:6px;padding:18px 20px;margin-bottom:16px;transition:border-color .2s}
+  .info:hover{border-color:var(--gold)}
+  .info i{color:var(--gold);font-size:24px;width:26px;text-align:center}
+  .info small{display:block;font-size:10px;letter-spacing:1.5px;color:rgba(255,255,255,.55);text-transform:uppercase}
+  .info span{font-size:15px;font-weight:400}
+  form{background:var(--navy-form);border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:44px 48px}
+  form .t{font-size:20px;font-weight:700}
+  form .st{font-size:13px;color:rgba(255,255,255,.6);margin:4px 0 28px}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .f{margin-bottom:18px}
+  .f label{display:block;font-size:10.5px;font-weight:600;letter-spacing:1.3px;text-transform:uppercase;color:rgba(255,255,255,.55);margin-bottom:9px}
+  .f input,.f select,.f textarea{width:100%;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);border-radius:4px;padding:14px 16px;color:#fff;font:inherit;font-size:14px;outline:none;transition:border-color .2s}
+  .f select{background:var(--navy);color:#fff}
+  .f input::placeholder,.f textarea::placeholder{color:rgba(255,255,255,.4)}
+  .f input:focus,.f select:focus,.f textarea:focus{border-color:var(--gold)}
+  .f textarea{min-height:90px;resize:vertical}
+  form button{width:100%;margin-top:12px;background:var(--gold);color:var(--navy);border:0;border-radius:3px;padding:17px;font:inherit;font-weight:700;font-size:16px;cursor:pointer;transition:filter .2s}
+  form button:hover{filter:brightness(1.08)}
+  .msg-ok{display:none;margin-top:14px;font-size:14px;color:#9fe0a8}
+
+  /* FOOTER */
+  footer{background:var(--footer);padding:64px 0 34px}
+  .f-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:40px;padding-bottom:44px;border-bottom:1px solid rgba(255,255,255,.08)}
+  .f-grid .logo img{height:46px;width:auto}
+  .f-grid p{font-size:14px;color:rgba(255,255,255,.55);margin:22px 0 24px}
+  .social{display:flex;gap:12px}
+  .social a{width:34px;height:34px;display:grid;place-items:center;border:1px solid rgba(255,255,255,.2);border-radius:4px;font-size:13px;color:rgba(255,255,255,.75);transition:.2s}
+  .social a:hover{border-color:var(--gold);color:var(--gold)}
+  .f-col h4{font-size:12px;font-weight:600;letter-spacing:1.6px;text-transform:uppercase;margin-bottom:22px}
+  .f-col a{display:block;font-size:14px;color:rgba(255,255,255,.62);margin-bottom:14px;transition:color .2s}
+  .f-col a:hover{color:var(--gold)}
+  .f-bottom{display:flex;justify-content:space-between;gap:20px;padding-top:30px;font-size:12.5px;color:rgba(255,255,255,.65)}
+  .f-bottom span:last-child{color:rgba(255,255,255,.35)}
+
+  /* RESPONSIVO */
+  @media (max-width:900px){
+    nav ul{position:fixed;top:82px;left:0;right:0;flex-direction:column;gap:22px;background:var(--navy-dark);padding:30px 0;display:none}
+    nav ul.open{display:flex}
+    .burger{display:block}
+    nav{background:rgba(26,24,64,.96)}
+    .hero .container,.compromisso .container,.essencia .container,.contato .container,.ev-grid{grid-template-columns:1fr;gap:48px}
+    .hero::before{display:none}
+    .hero h1{font-size:40px}
+    h2{font-size:34px}
+    .eventos .head{flex-direction:column;align-items:flex-start}
+    .n-grid{grid-template-columns:1fr}
+    .n-item{border-right:0;border-bottom:1px solid rgba(37,33,94,.15)}
+    .f-grid{grid-template-columns:1fr 1fr}
+    .row{grid-template-columns:1fr}
+    form{padding:32px 24px}
+    .f-bottom{flex-direction:column}
+  }
+</style>
+</head>
+<body>
+<div id="progress"></div>
+
+<!-- NAV -->
+<nav id="nav">
+  <div class="container">
+    <a href="#" class="logo"><img src="assets/logo-nexus.png" alt="Nexus Feiras Logo" /></a>
+    <button class="burger" aria-label="Menu" onclick="document.getElementById('menu').classList.toggle('open')"><i class="fa-solid fa-bars"></i></button>
+    <ul id="menu">
+      <li><a href="#identidade">Quem Somos</a></li>
+      <li><a href="#feiras">Nossas Feiras</a></li>
+      <li><a href="#numeros">Números</a></li>
+      <li><a href="#contato" class="btn-nav">Fale Conosco</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- HERO -->
+<header class="hero dots">
+  <div class="container">
+    <div class="reveal">
+      <div class="eyebrow pre">Feiras de Negócios &amp; Congressos</div>
+      <h1>Conectando<br><em>empresas</em>,<br>pessoas e<br><em>mercados</em></h1>
+      <p class="just">Conectamos empresas, compradores e especialistas em ambientes criados para gerar decisões, parcerias e crescimento real.</p>
+      <p class="just">Há mais de uma década, a Nexus Feiras desenvolve eventos que impulsionam setores estratégicos da economia, reunindo quem precisa vender com quem está pronto para comprar.</p>
+      <a href="#feiras" class="btn-gold">Conheça nossos eventos →</a>
+    </div>
+    <div class="hero-cards">
+      <div class="hcard reveal"><img src="assets/ic-conexoes.png" alt="Conexões" /><div><strong>+ 10 Anos criando conexões que evoluem para negócios</strong><span>Construindo encontros que fortalecem cadeias produtivas e aceleram oportunidades reais.</span></div></div>
+      <div class="hcard reveal"><img src="assets/ic-visitantes.png" alt="Visitantes" /><div><strong>+ 60 mil visitantes que decidem</strong><span>Executivos, compradores e gestores que participam com objetivos claros: encontrar soluções, fornecedores e parcerias.</span></div></div>
+      <div class="hcard reveal"><img src="assets/ic-mercado.png" alt="Mercado" /><div><strong>2º Maior mercado do país</strong><span>Atuamos em Minas Gerais, um dos principais polos econômicos do Brasil e ponto estratégico para expansão nacional.</span></div></div>
+    </div>
+  </div>
+</header>
+
+<!-- COMPROMISSO -->
+<section class="compromisso" id="identidade">
+  <div class="container">
+    <div class="reveal">
+      <div class="eyebrow">Nosso Compromisso</div>
+      <h2>Inteligência na<br><em>criação</em> de<br><em>encontros</em><br>de mercado</h2>
+      <p class="just">A Nexus Feiras desenvolve eventos que conectam oferta e demanda em setores estratégicos.</p>
+      <p class="just">Reunimos empresas, especialistas e gestores para dar visibilidade a soluções e impulsionar mercados.</p>
+      <p class="just">Além disso, criamos espaços estruturados para informação, relacionamento e posicionamento.</p>
+    </div>
+    <div class="stat-card reveal">
+      <div class="big">+10</div>
+      <div class="big-sub">anos aproximando mercados</div>
+      <div class="stat-row">Visitantes profissionais <b>+60.000</b></div>
+      <div class="stat-row">Edições realizadas <b>+10</b></div>
+      <div class="stat-row">Empresas expositoras <b>+800</b></div>
+    </div>
+  </div>
+</section>
+
+<!-- FAIXA DE FOTOS (fotos da Expo-Hospital) -->
+<div class="fotos">
+  <div class="track" id="fotosTrack"></div>
+</div>
+
+<!-- ESSENCIA -->
+<section class="essencia dots">
+  <div class="container">
+    <div class="reveal">
+      <div class="eyebrow">Nossa Essência</div>
+      <h2>No centro de<br>um <em>mercado ativo</em></h2>
+      <p class="just">A Nexus Feiras nasceu em Minas Gerais e carrega em sua forma de atuar princípios que valorizam consistência, confiança e relações construídas ao longo do tempo.</p>
+      <p class="just">Mais do que organizar eventos, desenvolvemos feiras e congressos a partir da escuta dos setores com os quais trabalhamos, buscando compreender suas dinâmicas, necessidades e oportunidades.</p>
+      <p class="just">Cada projeto é estruturado com base em análise de mercado e no compromisso de oferecer um ambiente alinhado às expectativas de empresas, especialistas e profissionais que participam de nossas iniciativas.</p>
+      <p class="just">Somos uma produtora especializada em feiras de negócios e congressos. Cada evento que organizamos nasce de uma pesquisa real de mercado, de escuta ativa do setor e de um comprometimento genuíno com quem decide apostar no nosso espaço.</p>
+    </div>
+    <div class="gcards">
+      <div class="gcard reveal"><img src="assets/ic-mg.png" alt="MG" /><div><strong>Divisa com 6 estados brasileiros</strong><p>Influência comercial além do próprio território.</p></div></div>
+      <div class="gcard reveal"><img src="assets/ic-economia.png" alt="Economia multissetorial" /><div><strong>Economia multissetorial</strong><p>Indústria, saúde, serviços e tecnologia convivendo em um mesmo ambiente.</p></div></div>
+      <div class="gcard reveal"><img src="assets/ic-polos.png" alt="Polos econômicos" /><div><strong>Consumo distribuído em diferentes regiões</strong><p>Diversos polos econômicos ativos dentro do estado.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- PALAVRAS -->
+<div class="palavras">
+  <div class="track" id="palavrasTrack"></div>
+</div>
+
+<!-- EVENTOS -->
+<section class="eventos dots" id="feiras">
+  <div class="container">
+    <div class="head reveal">
+      <div>
+        <div class="eyebrow">Portfólio</div>
+        <h2 style="margin-bottom:0">Nossos eventos<br>em <em>destaque</em></h2>
+      </div>
+      <p>Hoje atuamos no setor de saúde com dois grandes eventos. Em breve, novos mercados farão parte do nosso portfólio.</p>
+    </div>
+    <div class="ev-grid">
+      <article class="ev hosp reveal">
+        <div class="ev-top">
+          <span class="pill">Feira de Negócios e Congressos</span>
+          <img class="ev-logo" src="assets/logo-expohospital.png" alt="Expo-Hospital" />
+          <div class="ev-tag">Equipamentos · Tecnologia · Serviços</div>
+        </div>
+        <div class="ev-body">
+          <p>Feira Nacional de Produtos, Equipamentos, Serviços e Tecnologia para Hospitais, Clínicas, Laboratórios e Consultórios.</p>
+          <div class="ev-foot">
+            <div><strong>11, 12 e 13 de Agosto de 2026</strong><span>Avenida Amazonas, 6200 — Belo Horizonte/MG</span></div>
+            <a class="btn-out" href="https://expohospitalbrasil.com.br/" target="_blank" rel="noopener">Informações →</a>
+          </div>
+        </div>
+      </article>
+      <article class="ev dent reveal">
+        <div class="ev-top">
+          <span class="pill">Feira de Negócios e Congressos</span>
+          <img class="ev-logo" src="assets/logo-expodental.png" alt="Expo-Dental" />
+          <div class="ev-tag">Odontologia · Estética · Inovação</div>
+        </div>
+        <div class="ev-body">
+          <p>Feira Nacional de Produtos, Equipamentos, Serviços e Tecnologia para Consultórios e Clínicas Odontológicos.</p>
+          <div class="ev-foot">
+            <div><strong>12, 13 e 14 de Novembro de 2026</strong><span>Renaissance Work Center - Belo Horizonte/MG</span></div>
+            <a class="btn-out" href="https://expodental.com.br/" target="_blank" rel="noopener">Informações →</a>
+          </div>
+        </div>
+      </article>
+    </div>
+    <div class="breve reveal">
+      <small>Em breve</small>
+      <h3>Novos mercados, novos eventos.</h3>
+      <p>A Nexus Feiras está expandindo seu portfólio para outros setores. Fique por dentro das novidades.</p>
+      <a class="btn-out" href="#contato">Quero ser avisado →</a>
+    </div>
+  </div>
+</section>
+
+<!-- NUMEROS -->
+<section class="numeros" id="numeros">
+  <div class="container reveal">
+    <div class="eyebrow">Resultados</div>
+    <h2>Números que <em>falam</em> por si</h2>
+    <p class="sub">O que construímos ao longo de mais de uma década de trabalho.</p>
+    <div class="n-grid">
+      <div class="n-item"><div class="n-num">+<em class="count" data-to="60">0</em>mil</div><p>Visitantes profissionais em nossos eventos</p></div>
+      <div class="n-item"><div class="n-num">+<em class="count" data-to="10">0</em></div><p>Anos realizando feiras e congressos</p></div>
+      <div class="n-item"><div class="n-num">+<em class="count" data-to="800">0</em></div><p>Empresas expositoras ao longo da história</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTATO -->
+<section class="contato dots" id="contato">
+  <div class="container">
+    <div class="reveal">
+      <div class="eyebrow">Fale Conosco</div>
+      <h2>Conheça a<br><em>Nexus</em> de perto</h2>
+      <p class="just">Se você deseja entender melhor nossos eventos, formatos ou áreas de atuação, nossa equipe está disponível para conversar.</p>
+      <a class="info" href="mailto:contato@nexusfeiras.com.br"><i class="fa-solid fa-envelope"></i><div><small>E-mail</small><span>contato@nexusfeiras.com.br</span></div></a>
+      <a class="info" href="https://api.whatsapp.com/send?phone=553135683350&text" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i><div><small>WhatsApp</small><span>(31) 3568-3350</span></div></a>
+    </div>
+    <form id="formContato" class="reveal" novalidate>
+      <div class="t">Mande sua mensagem</div>
+      <div class="st">Respondemos em até 1 dia útil.</div>
+      <div class="row">
+        <div class="f"><label for="nome">Nome</label><input id="nome" name="nome" placeholder="Seu nome" required maxlength="120" /></div>
+        <div class="f"><label for="empresa">Empresa</label><input id="empresa" name="empresa" placeholder="Nome da empresa" maxlength="120" /></div>
+      </div>
+      <div class="row">
+        <div class="f"><label for="email">E-mail</label><input id="email" name="email" type="email" placeholder="email@empresa.com.br" required maxlength="160" /></div>
+        <div class="f"><label for="telefone">Telefone</label><input id="telefone" name="telefone" placeholder="(31) 00000-0000" maxlength="20" /></div>
+      </div>
+      <div class="f"><label for="assunto">Assunto</label>
+        <select id="assunto" name="assunto" required>
+          <option value="">Qual é o seu interesse?</option>
+          <option>Quero expor na Expo-Hospital Brasil</option>
+          <option>Quero expor na Expo-Dental Brasil</option>
+          <option>Patrocínio / Parceria Institucional</option>
+          <option>Informações sobre visita profissional</option>
+          <option>Novos eventos / outros assuntos</option>
+        </select>
+      </div>
+      <div class="f"><label for="mensagem">Mensagem</label><textarea id="mensagem" name="mensagem" placeholder="Fale um pouco sobre você..." maxlength="2000"></textarea></div>
+      <button type="submit">Enviar mensagem →</button>
+      <div class="msg-ok" id="msgOk">Obrigado! Sua mensagem foi preparada para envio.</div>
+    </form>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="f-grid">
+      <div>
+        <a href="#" class="logo"><img src="assets/logo-nexus.png" alt="Nexus Feiras Logo" /></a>
+        <p>Fique por dentro</p>
+        <div class="social">
+          <a href="https://www.linkedin.com/in/expo-hospital/" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fa-brands fa-linkedin"></i></a>
+          <a href="https://www.instagram.com/nexusfeiras/" target="_blank" rel="noopener" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+          <a href="https://api.whatsapp.com/send?phone=553135683350&text" target="_blank" rel="noopener" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+        </div>
+      </div>
+      <div class="f-col"><h4>A Empresa</h4><a href="#identidade">Quem Somos</a></div>
+      <div class="f-col"><h4>Eventos</h4><a href="https://expohospitalbrasil.com.br/" target="_blank" rel="noopener">Expo-Hospital Brasil</a><a href="https://expodental.com.br/" target="_blank" rel="noopener">Expo-Dental Brasil</a></div>
+      <div class="f-col"><h4>Participar</h4><a href="#contato">Fale Conosco</a></div>
+    </div>
+    <div class="f-bottom">
+      <span>© <span id="ano">2025</span> Nexus Feiras. Todos os direitos reservados.</span>
+      <span>CNPJ: 49.303.854/0001-36 · Belo Horizonte, MG</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Fotos oficiais da Expo-Hospital Brasil 2026 (as mesmas do site da Expo-Hospital),
+  // cada uma abre a galeria completa no Epics, igual ao site da Hospital.
+  const GALERIA = 'https://epics.io/c5szkt';
+  const FOTOS = Array.from({length:20}, (_, i) => `https://expohospitalbrasil.com.br/assets/epics-2026/foto-${i + 1}.jpg`);
+  const ft = document.getElementById('fotosTrack');
+  [...FOTOS, ...FOTOS].forEach((src, i) => {
+    const a = document.createElement('a');
+    a.href = GALERIA; a.target = '_blank'; a.rel = 'noopener';
+    a.title = 'Ver galeria completa da Expo-Hospital Brasil 2026 (Fotos: Fly Uai)';
+    a.setAttribute('aria-label', 'Foto oficial do evento ' + (i % FOTOS.length + 1) + ' - abrir a galeria completa em nova aba');
+    const img = document.createElement('img');
+    img.src = src; img.alt = 'Foto oficial da Expo-Hospital Brasil ' + (i % FOTOS.length + 1); img.loading = 'lazy';
+    a.appendChild(img); ft.appendChild(a);
+  });
+
+  // Faixa de palavras
+  const PAL = ['Conexões','Networking','Posicionamento','Visibilidade','Oportunidades','Congressos'];
+  const pt = document.getElementById('palavrasTrack');
+  [...PAL, ...PAL, ...PAL, ...PAL].forEach(p => {
+    const s = document.createElement('span');
+    s.textContent = p; const d = document.createElement('i'); d.textContent = '◆'; s.appendChild(d);
+    pt.appendChild(s);
+  });
+
+  // Nav + barra de progresso
+  const nav = document.getElementById('nav'), bar = document.getElementById('progress');
+  function onScroll(){
+    nav.classList.toggle('scrolled', scrollY > 30);
+    const h = document.documentElement.scrollHeight - innerHeight;
+    bar.style.height = (h > 0 ? scrollY / h * 100 : 0) + 'vh';
+  }
+  addEventListener('scroll', onScroll, {passive:true}); onScroll();
+  document.querySelectorAll('#menu a').forEach(a => a.addEventListener('click', () => document.getElementById('menu').classList.remove('open')));
+
+  // Animação ao rolar + contadores
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return;
+    e.target.classList.add('on');
+    e.target.querySelectorAll('.count').forEach(c => {
+      if (c.dataset.done) return; c.dataset.done = 1;
+      const to = +c.dataset.to, t0 = performance.now();
+      (function step(t){ const k = Math.min((t - t0) / 1600, 1); c.textContent = Math.round(to * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(step); })(t0);
+    });
+    io.unobserve(e.target);
+  }), {threshold:.15});
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  // Formulário: se tiver um endpoint (API do Express/Supabase), coloque aqui.
+  // Sem endpoint, abre o e-mail do visitante já preenchido para contato@nexusfeiras.com.br
+  const FORM_ENDPOINT = '';
+  document.getElementById('formContato').addEventListener('submit', async ev => {
+    ev.preventDefault();
+    const f = ev.target, d = Object.fromEntries(new FormData(f));
+    if (!d.nome.trim() || !/^\S+@\S+\.\S+$/.test(d.email) || !d.assunto) { alert('Preencha nome, e-mail válido e assunto.'); return; }
+    if (FORM_ENDPOINT) {
+      try {
+        const r = await fetch(FORM_ENDPOINT, {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(d)});
+        if (!r.ok) throw 0;
+      } catch { alert('Não foi possível enviar agora. Tente pelo WhatsApp.'); return; }
+    } else {
+      const corpo = `Nome: ${d.nome}\nEmpresa: ${d.empresa}\nE-mail: ${d.email}\nTelefone: ${d.telefone}\n\n${d.mensagem}`;
+      location.href = 'mailto:contato@nexusfeiras.com.br?subject=' + encodeURIComponent(d.assunto) + '&body=' + encodeURIComponent(corpo);
+    }
+    document.getElementById('msgOk').style.display = 'block'; f.reset();
+  });
+</script>
+</body>
+</html>
